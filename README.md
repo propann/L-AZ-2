@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/az2-banner.svg" alt="AZ-2 — groovebox, tracker et Game Boy musicale" width="100%">
+<img src="assets/banniere.svg" alt="AZ-2 — une groovebox faite main qui joue aussi aux jeux" width="100%">
 
 # AZ-2 · Build a song. Play a world.
 
@@ -16,6 +16,22 @@
 [Découvrir la machine](#la-machine) · [Manuel d'utilisation](docs/AZ2_MANUEL_UTILISATEUR.md) · [Démarrer](#démarrer) · [Architecture](#deux-firmwares-un-seul-instrument) · [Son & effets](#son--effets) · [Émulation](#émulation) · [Feuille de route](#feuille-de-route) · [Documentation](#documentation)
 
 </div>
+
+## Pourquoi cette machine
+
+Je voulais un instrument à moi : une boîte où l'on compose un morceau piste par piste, et qui sait aussi faire tourner des jeux de console portable. Alors je l'ai construite, carte par carte.
+
+AZ-2, c'est **quatre petits ordinateurs qui travaillent ensemble** : un Teensy 4.1 qui fait le son, un ESP32-S3 qui gère l'écran tactile et les jeux, et deux autres cartes qui ajoutent des moteurs sonores. Les faire dialoguer sans un seul craquement dans le son, c'est tout le défi.
+
+### Ce que ce projet m'a appris
+
+| | |
+| :-- | :-- |
+| 🔌 **Câbler et diagnostiquer du matériel** | Plans de câblage, liaisons série (UART à 921 600 bauds) et audio (I2S), enquête sur un bip parasite : hypothèses testées une à une, fausses pistes écartées, cause encore ouverte ([le carnet d'enquête](docs/AZ2_BIP_PARASITE_2026-09-28.md)) |
+| 📡 **Faire parler des machines entre elles** | Un protocole commun aux quatre cartes, avec ses tests automatiques : changer un message oblige à vérifier les deux bouts |
+| 📏 **Mesurer avant d'affirmer** | Cadence des jeux, charge du processeur (8 à 12 %), niveaux sonores équilibrés par un script de mesure |
+| ✅ **Intégration continue** | À chaque modification : tests du protocole, et compilation automatique des firmwares du son (Teensy) et de l'écran (ESP32-S3) |
+| 📚 **Documenter** | Un manuel, un guide de reproduction, un journal des changements, et une page « reste à faire » tenue à jour |
 
 > **AZ-2 est un projet de construction et de recherche, pas un produit fini.** Les fonctions listées comme intégrées existent dans le code ; leur validation sur le matériel réel dépend des essais documentés. Les captures d'écran et visuels de concept ne sont pas des preuves de fonctionnalité.
 
